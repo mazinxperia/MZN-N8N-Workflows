@@ -35,7 +35,7 @@
 ## 1. AI Social Media Publisher
 
 <p align="center">
-  <img src="./screenshots/ai-social-media-publisher.svg" alt="AI Social Media Publisher workflow preview" width="920" />
+  <img src="./screenshots/ai-social-media-publisher.png" alt="AI Social Media Publisher workflow preview" width="920" />
 </p>
 
 ```mermaid
@@ -80,7 +80,7 @@ Files:
 ## 2. AI LinkedIn Poster Approval Flow
 
 <p align="center">
-  <img src="./screenshots/ai-linkedin-poster-approval.svg" alt="AI LinkedIn Poster Approval Flow workflow preview" width="920" />
+  <img src="./screenshots/ai-linkedin-poster-approval.png" alt="AI LinkedIn Poster Approval Flow workflow preview" width="920" />
 </p>
 
 ```mermaid
@@ -114,7 +114,7 @@ Files:
 ## 3. Local File And Microsoft 365 Assistant
 
 <p align="center">
-  <img src="./screenshots/local-file-and-microsoft-365-agent.svg" alt="Local File And Microsoft 365 Assistant workflow preview" width="920" />
+  <img src="./screenshots/local-file-and-microsoft-365-agent.png" alt="Local File And Microsoft 365 Assistant workflow preview" width="920" />
 </p>
 
 ```mermaid
@@ -150,7 +150,7 @@ Files:
 ## 4. Microsoft 365 MCP Agent
 
 <p align="center">
-  <img src="./screenshots/microsoft-365-mcp-agent.svg" alt="Microsoft 365 MCP Agent workflow preview" width="920" />
+  <img src="./screenshots/microsoft-365-mcp-agent.png" alt="Microsoft 365 MCP Agent workflow preview" width="920" />
 </p>
 
 ```mermaid
@@ -178,7 +178,7 @@ Files:
 ## 5. Statement To Table Parser
 
 <p align="center">
-  <img src="./screenshots/statement-to-table-parser.svg" alt="Statement To Table Parser workflow preview" width="920" />
+  <img src="./screenshots/statement-to-table-parser.png" alt="Statement To Table Parser workflow preview" width="920" />
 </p>
 
 ```mermaid
@@ -215,7 +215,6 @@ These are sanitized public exports. The private originals were cleaned before pu
 - LinkedIn organization IDs and Instagram account IDs
 - MCP endpoints, local file paths, shell commands, and private prompt content
 - internal Code node business logic
-- original screenshots that contained private node labels
 
 ## Importing
 
@@ -232,7 +231,7 @@ These are sanitized public exports. The private originals were cleaned before pu
 n8n-workflows-public/
 ├── assets/         # README logo
 ├── workflows/      # Sanitized n8n JSON exports
-├── screenshots/    # Public-safe visual workflow previews
+├── screenshots/    # Real workflow canvas screenshots
 ├── docs/           # Per-workflow notes and setup placeholders
 ├── README.md
 ├── SECURITY.md
