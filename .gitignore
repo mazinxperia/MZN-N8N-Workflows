@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+.n8n/
+*.local.json
+private/
+originals/
+node_modules/

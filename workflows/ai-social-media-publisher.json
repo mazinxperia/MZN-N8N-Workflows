@@ -1,0 +1,5260 @@
+{
+  "name": "AI Social Media Publisher",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SECTION 1 - Telegram Input\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 696,
+        "width": 1036,
+        "color": "#2B4C7E"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 1 - Telegram Input",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6192,
+        4992
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SECTION 2 - Config And Mode Split\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 760,
+        "width": 2036,
+        "color": "#256D4F"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 2 - Config And Mode Split",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5040,
+        4960
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SECTION 3A - Generate Branch\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 652,
+        "width": 3792,
+        "color": "#6B4E16"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 3A - Generate Branch",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        4896
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SECTION 3B - Manual Branch\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 420,
+        "width": 1520,
+        "color": "#5E3A6B"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 3B - Manual Branch",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1744,
+        5632
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SECTION 4 - Preview Approval Loop\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1004,
+        "width": 1280,
+        "color": "#005E75"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 4 - Preview Approval Loop",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1008,
+        4880
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SECTION 5 - Publisher And Summary\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 6800,
+        "width": 2224,
+        "color": "#6E2C2C"
+      },
+      "typeVersion": 1,
+      "name": "SECTION 5 - Publisher And Summary",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3920,
+        2048
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true,
+          "imageSize": "large"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram Trigger - Brand A Bot",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -6128,
+        5184
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true,
+          "imageSize": "large"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram Trigger - Brand B Bot",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -6128,
+        5424
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bot",
+              "name": "bot_source",
+              "value": "Brand A",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "typeVersion": 3.4,
+      "name": "Set - Brand A Bot Source",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -5888,
+        5184
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bot",
+              "name": "bot_source",
+              "value": "Brand B",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "typeVersion": 3.4,
+      "name": "Set - Brand B Bot Source",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -5888,
+        5424
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Public-safe placeholder for: Code - Parse Telegram Command\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Parse Telegram Command",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -5648,
+        5296
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "menu",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "menu"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Initial Route",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -5408,
+        5296
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WorkflowConfig",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "typeVersion": 4.7,
+      "name": "Google Sheets - Load Active Channels For Menu",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -4976,
+        5216
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Build Menu From Active Channels\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Build Menu From Active Channels",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -4752,
+        5216
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "menu_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "menu_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "menu_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "menu_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Menu Bot",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -4544,
+        5200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Menu Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -4304,
+        5104
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Menu Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -4304,
+        5344
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Status Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -3696,
+        5504
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Status Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -3440,
+        5520
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WorkflowConfig",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "typeVersion": 4.7,
+      "name": "Google Sheets - Load Channels For Command",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -3696,
+        5040
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Validate Command And Build Job\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Validate Command And Build Job",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -3456,
+        5056
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "generate",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "generate"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "manual",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "manual"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Mode",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -3216,
+        5488
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.bot_source }}",
+                    "rightValue": "Brand A",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Brand A"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.bot_source }}",
+                    "rightValue": "Brand B",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Brand B"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Prompt Bot",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -2784,
+        5168
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Ask Prompt Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -2544,
+        5088
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Ask Prompt Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -2544,
+        5296
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Read Prompt Response\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Read Prompt Response",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -2352,
+        5168
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Public-safe placeholder for: Code - Brand Asset Map\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Brand Asset Map",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -2160,
+        5168
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_DRIVE_FILE_ID",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Download Default Template",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1904,
+        5344
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "edit",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "prompt": "Create a public-safe demo asset using the selected template and the user prompt. Use generic brand placeholders only.",
+        "images": {
+          "values": [
+            {}
+          ]
+        },
+        "options": {
+          "binaryPropertyOutput": "data"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Google Gemini - Generate Poster From Template",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "position": [
+        -1632,
+        5312
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_DRIVE_FILE_ID",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "logo"
+        }
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Download Brand Logo Initial",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1184,
+        5312
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "dataPropertyName": "logo",
+        "width": 135,
+        "height": 135,
+        "options": {
+          "format": "png"
+        }
+      },
+      "typeVersion": 1,
+      "name": "Edit Image - Resize Logo Initial",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        -976,
+        5312
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "composite",
+        "dataPropertyNameComposite": "logo",
+        "positionX": 884,
+        "positionY": 36,
+        "options": {}
+      },
+      "typeVersion": 1,
+      "name": "Edit Image - Overlay Logo Initial",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        -768,
+        5312
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt || $json.chatInput || \"Create a demo social post\" }}",
+        "options": {
+          "systemMessage": "Public demo system message. Describe your assistant rules here. Do not include private company names, customer data, credentials, internal URLs, or account IDs."
+        }
+      },
+      "typeVersion": 3.1,
+      "name": "AI Agent - Caption Hashtags From Prompt",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -1952,
+        4992
+      ],
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b-instruct",
+        "options": {}
+      },
+      "typeVersion": 1,
+      "name": "Ollama Chat Model - Local Caption Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "position": [
+        -1936,
+        5168
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Parse Caption JSON\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Parse Caption JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1008,
+        4992
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "typeVersion": 3.2,
+      "name": "Merge - Image And Caption",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -512,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Public-safe placeholder for: Code - Brand Asset Map Manual\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Brand Asset Map Manual",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1616,
+        5776
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'YOUR_GOOGLE_DRIVE_FOLDER_ID' in parents and trashed = false",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "YOUR_GOOGLE_DRIVE_FOLDER_ID",
+            "mode": "id"
+          },
+          "whatToSearch": "files",
+          "includeTrashed": false
+        },
+        "options": {
+          "fields": [
+            "*"
+          ]
+        }
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Find Manual Folder Images",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1376,
+        5776
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Pick Latest Manual Poster\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Pick Latest Manual Poster",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1136,
+        5776
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_DRIVE_FILE_ID",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Download Latest Manual Poster",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -896,
+        5776
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "Return JSON only: {\"caption\":\"...\",\"hashtags\":\"#tag #tag\"}. Analyze this finished marketing poster image and write a professional customer-facing caption and 8-15 relevant hashtags. No emojis. Do not invent details that are not visible in the image.",
+        "inputType": "binary",
+        "options": {
+          "maxOutputTokens": 900
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Google Gemini - Caption From Manual Image",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "position": [
+        -656,
+        5776
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Parse Manual Caption JSON\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Parse Manual Caption JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -416,
+        5776
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Build Preview Payload\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Build Preview Payload",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1120,
+        5120
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.bot_source }}",
+                    "rightValue": "Brand A",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Brand A"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.bot_source }}",
+                    "rightValue": "Brand B",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Brand B"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Preview Bot",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1360,
+        5120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Demo preview caption. Replace with your own generated caption.",
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Preview Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1600,
+        5008
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Demo preview caption. Replace with your own generated caption.",
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Send Preview Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1600,
+        5200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeUnit": "minutes"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Wait Approval Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1840,
+        5008
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "responseType": "freeText",
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeUnit": "minutes"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Wait Approval Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1840,
+        5200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Parse Approval Response\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Parse Approval Response",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1120,
+        5456
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.approval_route }}",
+                    "rightValue": "approve",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.approval_route }}",
+                    "rightValue": "edit",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "edit"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.approval_route }}",
+                    "rightValue": "cancel",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "cancel"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.approval_route }}",
+                    "rightValue": "manual_not_editable",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "manual_not_editable"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.approval_route }}",
+                    "rightValue": "status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Approval Route",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1360,
+        5456
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Public-safe placeholder for: Code - Build Edit Request\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Build Edit Request",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -304,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "edit",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "prompt": "Create a public-safe demo asset using the selected template and the user prompt. Use generic brand placeholders only.",
+        "images": {
+          "values": [
+            {}
+          ]
+        },
+        "options": {
+          "binaryPropertyOutput": "data"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Google Gemini - Edit Latest Preview",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "position": [
+        -112,
+        5248
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_DRIVE_FILE_ID",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "logo"
+        }
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Download Brand Logo Edit",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        352,
+        5248
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "dataPropertyName": "logo",
+        "width": 135,
+        "height": 135,
+        "options": {
+          "format": "png"
+        }
+      },
+      "typeVersion": 1,
+      "name": "Edit Image - Resize Logo Edit",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        608,
+        5248
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "composite",
+        "dataPropertyNameComposite": "logo",
+        "positionX": 884,
+        "positionY": 36,
+        "options": {}
+      },
+      "typeVersion": 1,
+      "name": "Edit Image - Overlay Logo Edit",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        784,
+        5248
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Public-safe placeholder for: Code - Prepare Final Upload\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Prepare Final Upload",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2448,
+        5152
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.final_asset_file_name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_DRIVE_ID"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_DRIVE_FOLDER_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "typeVersion": 3,
+      "name": "Google Drive - Upload Final Approved Image",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2688,
+        5152
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Build Publish Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Build Publish Result",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        7120,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WorkflowConfig",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "post_id"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "bot_source",
+              "displayName": "bot_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "telegram_chat_id",
+              "displayName": "telegram_chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "telegram_message_id",
+              "displayName": "telegram_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brand_key",
+              "displayName": "brand_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_type",
+              "displayName": "source_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_file_name",
+              "displayName": "source_file_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_drive_file_id",
+              "displayName": "source_drive_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_drive_file_id",
+              "displayName": "final_drive_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_drive_url",
+              "displayName": "final_drive_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "selected_channels",
+              "displayName": "selected_channels",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hashtags",
+              "displayName": "hashtags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publish_status",
+              "displayName": "publish_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "published_platforms",
+              "displayName": "published_platforms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "failed_platforms",
+              "displayName": "failed_platforms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "skipped_platforms",
+              "displayName": "skipped_platforms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "platform_results_json",
+              "displayName": "platform_results_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "error_summary",
+              "displayName": "error_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "platforms_json",
+              "displayName": "platforms_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary_message",
+              "displayName": "summary_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "typeVersion": 4.7,
+      "name": "Google Sheets - Upsert PostLog Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        7296,
+        5312
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Final Summary Payload\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Final Summary Payload",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        7536,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "summary_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "summary_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "summary_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "summary_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Final Summary Bot",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        7776,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Final Summary Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        8016,
+        5216
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Final Summary Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        8016,
+        5408
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Cancel Or Status Message\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Cancel Or Status Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1600,
+        5568
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Cancel Status Bot",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1840,
+        5568
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Cancel Status Brand A",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2048,
+        5488
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "text": "={{ $json._reply_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "typeVersion": 1.2,
+      "name": "Telegram - Cancel Status Brand B",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2048,
+        5680
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Reattach Generate Context After Gemini\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Reattach Generate Context After Gemini",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1424,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Reattach Edit Context After Gemini\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Reattach Edit Context After Gemini",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        96,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Parse SendAndWait Command\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Parse SendAndWait Command",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -4080,
+        5216
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "valid_job",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "valid_job"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Job Validation Route",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -3232,
+        5104
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Build Publisher Route Items\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "typeVersion": 2,
+      "name": "Code - Build Publisher Route Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2928,
+        5152
+      ]
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "YOUR_INSTAGRAM_ACCOUNT_ID",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "image_url",
+                "value": "={{ $json.platform_image_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json.platform_caption_full }}"
+              }
+            ]
+          }
+        }
+      },
+      "name": "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Create Media Container",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        4576,
+        2448
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "YOUR_INSTAGRAM_ACCOUNT_ID",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.instagram_container_id }}"
+              }
+            ]
+          }
+        }
+      },
+      "name": "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Publish Media",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5296,
+        2448
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "validate_command",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "validate_command"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omt"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "status_omd",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "status_omd"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2,
+      "name": "Switch - Command Response Route",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -3888,
+        5184
+      ]
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "YOUR_INSTAGRAM_ACCOUNT_ID",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "image_url",
+                "value": "={{ $json.platform_image_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json.platform_caption_full }}"
+              }
+            ]
+          }
+        }
+      },
+      "name": "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Create Media Container",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        4608,
+        4192
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "YOUR_INSTAGRAM_ACCOUNT_ID",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.instagram_container_id }}"
+              }
+            ]
+          }
+        }
+      },
+      "name": "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Publish Media",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5344,
+        4016
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## PUBLISHER ROUTER - Brand Platform Switch\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1256,
+        "width": 1136,
+        "color": "#7A3E00"
+      },
+      "typeVersion": 1,
+      "name": "PUBLISHER ROUTER - Brand Platform Switch",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2368,
+        4656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## PUBLISHER GROUP - Brand A\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1044,
+        "width": 1680,
+        "color": "#314D78"
+      },
+      "typeVersion": 1,
+      "name": "PUBLISHER GROUP - Brand A",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4016,
+        2208
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## PUBLISHER GROUP - Brand B\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1380,
+        "width": 1680,
+        "color": "#6C3B70"
+      },
+      "typeVersion": 1,
+      "name": "PUBLISHER GROUP - Brand B",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4048,
+        3936
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## PUBLISHER GROUP - Travel Brand\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1500,
+        "width": 1760,
+        "color": "#2F6F58"
+      },
+      "typeVersion": 1,
+      "name": "PUBLISHER GROUP - Travel Brand",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4048,
+        5760
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## PUBLISHER GROUP - Channel C\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1176,
+        "width": 1780,
+        "color": "#575757"
+      },
+      "typeVersion": 1,
+      "name": "PUBLISHER GROUP - Channel C",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4080,
+        7488
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_INSTAGRAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_INSTAGRAM"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_LINKEDIN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_LINKEDIN"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_FACEBOOK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_FACEBOOK"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_X",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_X"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_SNAPCHAT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_SNAPCHAT"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r5",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMT_YOUTUBE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMT_YOUTUBE"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r6",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_INSTAGRAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_INSTAGRAM"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r7",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_LINKEDIN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_LINKEDIN"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r8",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_FACEBOOK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_FACEBOOK"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r9",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_X",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_X"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r10",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_SNAPCHAT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_SNAPCHAT"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r11",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "OMD_YOUTUBE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "OMD_YOUTUBE"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r12",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_INSTAGRAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_INSTAGRAM"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r13",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_LINKEDIN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_LINKEDIN"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r14",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_FACEBOOK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_FACEBOOK"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r15",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_X",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_X"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r16",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_SNAPCHAT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_SNAPCHAT"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r17",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_WHATSAPP",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_WHATSAPP"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r18",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "Travel Brand_TELEGRAM_CHANNEL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "Travel Brand_TELEGRAM_CHANNEL"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r19",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "WST_WHATSAPP",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "WST_WHATSAPP"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r20",
+                    "leftValue": "={{ $json.publisher_route_key }}",
+                    "rightValue": "WST_TELEGRAM_CHANNEL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "WST_TELEGRAM_CHANNEL"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Publisher Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3184,
+        4800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand A Instagram Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand A Instagram Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4096,
+        2464
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.platform_ready }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand A Instagram Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4336,
+        2464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand A Instagram Check Container\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand A Instagram Check Container",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4832,
+        2448
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.instagram_container_created }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "container_created"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand A Instagram Container Created",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        5072,
+        2448
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand A Instagram Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand A Instagram Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5520,
+        2448
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand B Instagram Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand B Instagram Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4128,
+        4192
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.platform_ready }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand B Instagram Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4368,
+        4192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand B Instagram Check Container\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand B Instagram Check Container",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4864,
+        4128
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.instagram_container_created }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "container_created"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand B Instagram Container Created",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        5104,
+        4128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand B Instagram Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand B Instagram Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5584,
+        4192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Travel Brand Telegram Channel Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Travel Brand Telegram Channel Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4608,
+        6240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Channel C Telegram Channel Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Channel C Telegram Channel Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4400,
+        7744
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Unknown Publisher Route Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Unknown Publisher Route Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3200,
+        5712
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.telegram_channel_ready }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Travel Brand Telegram Channel Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4864,
+        6240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Demo preview caption. Replace with your own generated caption."
+        }
+      },
+      "name": "TELEGRAM CHANNEL Travel Brand - Send Photo",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        5104,
+        6240
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Travel Brand Telegram Channel Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Travel Brand Telegram Channel Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5344,
+        6240
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r0",
+                    "leftValue": "={{ $json.telegram_channel_ready }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Channel C Telegram Channel Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4656,
+        7744
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || \"YOUR_TELEGRAM_CHAT_ID\" }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Demo preview caption. Replace with your own generated caption."
+        }
+      },
+      "name": "TELEGRAM CHANNEL Channel C - Send Photo",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4896,
+        7744
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Channel C Telegram Channel Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Channel C Telegram Channel Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5136,
+        7744
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Pick Next Publisher Route\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Pick Next Publisher Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        5152
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Update Publisher Queue\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Update Publisher Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6512,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Verify Publisher Queue\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Verify Publisher Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6752,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "q_continue",
+                    "leftValue": "={{ $json.publisher_queue_state }}",
+                    "rightValue": "continue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "continue"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "q_done",
+                    "leftValue": "={{ $json.publisher_queue_state }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Publisher Queue State",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        6928,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Sticky Note\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 608,
+        "width": 2272,
+        "color": "#00527A"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6352,
+        5056
+      ],
+      "typeVersion": 1,
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## STICKY - Linked Accounts Dashboard\nPublic-safe section note. Replace placeholders with your own account, brand, and routing configuration before running.",
+        "height": 1880,
+        "width": 3000,
+        "color": "#000000"
+      },
+      "name": "STICKY - Linked Accounts Dashboard",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6704,
+        6176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand A LinkedIn Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand A LinkedIn Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4096,
+        2848
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ready",
+                    "leftValue": "={{ $json.platform_result ? \"not_ready\" : \"ready\" }}",
+                    "rightValue": "ready",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand A LinkedIn Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4336,
+        2848
+      ]
+    },
+    {
+      "parameters": {
+        "postAs": "organization",
+        "organization": "YOUR_LINKEDIN_ORGANIZATION_ID",
+        "text": "={{ $json.linkedin_text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "name": "LINKEDIN Brand A CONFIGURE PLACEHOLDER - Create Organization Post",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        4592,
+        2848
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "maxTries": 3,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand A LinkedIn Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand A LinkedIn Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4848,
+        2848
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand B LinkedIn Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand B LinkedIn Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4128,
+        4576
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ready",
+                    "leftValue": "={{ $json.platform_result ? \"not_ready\" : \"ready\" }}",
+                    "rightValue": "ready",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Brand B LinkedIn Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4368,
+        4576
+      ]
+    },
+    {
+      "parameters": {
+        "postAs": "organization",
+        "organization": "YOUR_LINKEDIN_ORGANIZATION_ID",
+        "text": "={{ $json.linkedin_text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "name": "LINKEDIN Brand B CONFIGURE PLACEHOLDER - Create Organization Post",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        4624,
+        4576
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "maxTries": 3,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Brand B LinkedIn Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Brand B LinkedIn Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4880,
+        4576
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Travel Brand LinkedIn Precheck\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Travel Brand LinkedIn Precheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4400,
+        6000
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ready",
+                    "leftValue": "={{ $json.platform_result ? \"not_ready\" : \"ready\" }}",
+                    "rightValue": "ready",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "Switch - Travel Brand LinkedIn Ready",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4640,
+        6000
+      ]
+    },
+    {
+      "parameters": {
+        "postAs": "organization",
+        "organization": "YOUR_LINKEDIN_ORGANIZATION_ID",
+        "text": "={{ $json.linkedin_text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "name": "LINKEDIN Travel Brand CONFIGURE PLACEHOLDER - Create Organization Post",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        4896,
+        6000
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "maxTries": 3,
+      "continueOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Travel Brand LinkedIn Result\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Travel Brand LinkedIn Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5152,
+        6000
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Attach Image And Logo Initial\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Attach Image And Logo Initial",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1088,
+        5312
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Code - Attach Image And Logo Edit\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "name": "Code - Attach Image And Logo Edit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        5248
+      ]
+    }
+  ],
+  "connections": {
+    "Telegram Trigger - Brand A Bot": {
+      "main": [
+        [
+          {
+            "node": "Set - Brand A Bot Source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger - Brand B Bot": {
+      "main": [
+        [
+          {
+            "node": "Set - Brand B Bot Source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Brand A Bot Source": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Telegram Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Brand B Bot Source": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Telegram Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Parse Telegram Command": {
+      "main": [
+        [
+          {
+            "node": "Switch - Initial Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Initial Route": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Load Active Channels For Menu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Load Active Channels For Menu": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Menu From Active Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Menu From Active Channels": {
+      "main": [
+        [
+          {
+            "node": "Switch - Menu Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Menu Bot": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Send Menu Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Menu Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Load Channels For Command": {
+      "main": [
+        [
+          {
+            "node": "Code - Validate Command And Build Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Validate Command And Build Job": {
+      "main": [
+        [
+          {
+            "node": "Switch - Job Validation Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Mode": {
+      "main": [
+        [
+          {
+            "node": "Switch - Prompt Bot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand Asset Map Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Prompt Bot": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Ask Prompt Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Ask Prompt Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Ask Prompt Brand A": {
+      "main": [
+        [
+          {
+            "node": "Code - Read Prompt Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Ask Prompt Brand B": {
+      "main": [
+        [
+          {
+            "node": "Code - Read Prompt Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Read Prompt Response": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand Asset Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand Asset Map": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Download Default Template",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent - Caption Hashtags From Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model - Local Caption Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Caption Hashtags From Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Caption Hashtags From Prompt": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Caption JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Download Default Template": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini - Generate Poster From Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini - Generate Poster From Template": {
+      "main": [
+        [
+          {
+            "node": "Code - Reattach Generate Context After Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Download Brand Logo Initial": {
+      "main": [
+        [
+          {
+            "node": "Code - Attach Image And Logo Initial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Image - Resize Logo Initial": {
+      "main": [
+        [
+          {
+            "node": "Edit Image - Overlay Logo Initial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Image - Overlay Logo Initial": {
+      "main": [
+        [
+          {
+            "node": "Merge - Image And Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Parse Caption JSON": {
+      "main": [
+        [
+          {
+            "node": "Merge - Image And Caption",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge - Image And Caption": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Preview Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand Asset Map Manual": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Find Manual Folder Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Find Manual Folder Images": {
+      "main": [
+        [
+          {
+            "node": "Code - Pick Latest Manual Poster",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Pick Latest Manual Poster": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Download Latest Manual Poster",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Download Latest Manual Poster": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini - Caption From Manual Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini - Caption From Manual Image": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Manual Caption JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Parse Manual Caption JSON": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Preview Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Preview Payload": {
+      "main": [
+        [
+          {
+            "node": "Switch - Preview Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Preview Bot": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Send Preview Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Preview Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Send Preview Brand A": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Wait Approval Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Send Preview Brand B": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Wait Approval Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Wait Approval Brand A": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Approval Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Wait Approval Brand B": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse Approval Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Parse Approval Response": {
+      "main": [
+        [
+          {
+            "node": "Switch - Approval Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Approval Route": {
+      "main": [
+        [
+          {
+            "node": "Code - Prepare Final Upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Build Edit Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Cancel Or Status Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Cancel Or Status Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Cancel Or Status Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Edit Request": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini - Edit Latest Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini - Edit Latest Preview": {
+      "main": [
+        [
+          {
+            "node": "Code - Reattach Edit Context After Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Download Brand Logo Edit": {
+      "main": [
+        [
+          {
+            "node": "Code - Attach Image And Logo Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Image - Resize Logo Edit": {
+      "main": [
+        [
+          {
+            "node": "Edit Image - Overlay Logo Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Image - Overlay Logo Edit": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Preview Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Prepare Final Upload": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Upload Final Approved Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive - Upload Final Approved Image": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Publisher Route Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Publish Result": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Upsert PostLog Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Upsert PostLog Row": {
+      "main": [
+        [
+          {
+            "node": "Code - Final Summary Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Final Summary Payload": {
+      "main": [
+        [
+          {
+            "node": "Switch - Final Summary Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Final Summary Bot": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Final Summary Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Final Summary Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Cancel Or Status Message": {
+      "main": [
+        [
+          {
+            "node": "Switch - Cancel Status Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Cancel Status Bot": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Cancel Status Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Cancel Status Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Reattach Generate Context After Gemini": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Download Brand Logo Initial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Reattach Edit Context After Gemini": {
+      "main": [
+        [
+          {
+            "node": "Google Drive - Download Brand Logo Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Send Menu Brand A": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse SendAndWait Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Send Menu Brand B": {
+      "main": [
+        [
+          {
+            "node": "Code - Parse SendAndWait Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Parse SendAndWait Command": {
+      "main": [
+        [
+          {
+            "node": "Switch - Command Response Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Job Validation Route": {
+      "main": [
+        [
+          {
+            "node": "Switch - Mode",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Command Response Route": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Load Channels For Command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Send Status Brand B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Create Media Container": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand A Instagram Check Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Publish Media": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand A Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Create Media Container": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand B Instagram Check Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Publish Media": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand B Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Publisher Route Items": {
+      "main": [
+        [
+          {
+            "node": "Code - Pick Next Publisher Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand A Instagram Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand A Instagram Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand A Instagram Ready": {
+      "main": [
+        [
+          {
+            "node": "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Create Media Container",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand A Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand A Instagram Check Container": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand A Instagram Container Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand A Instagram Container Created": {
+      "main": [
+        [
+          {
+            "node": "INSTAGRAM Brand A CONFIGURE PLACEHOLDER - Publish Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand A Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand A Instagram Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand B Instagram Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand B Instagram Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand B Instagram Ready": {
+      "main": [
+        [
+          {
+            "node": "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Create Media Container",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand B Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand B Instagram Check Container": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand B Instagram Container Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand B Instagram Container Created": {
+      "main": [
+        [
+          {
+            "node": "INSTAGRAM Brand B CONFIGURE PLACEHOLDER - Publish Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand B Instagram Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand B Instagram Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Travel Brand Telegram Channel Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Travel Brand Telegram Channel Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Channel C Telegram Channel Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Channel C Telegram Channel Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Unknown Publisher Route Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Publisher Route": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand A Instagram Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand A LinkedIn Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "node": "Code - Brand B Instagram Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand B LinkedIn Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "node": "Code - Travel Brand LinkedIn Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "node": "Code - Travel Brand Telegram Channel Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Code - Channel C Telegram Channel Precheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Unknown Publisher Route Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Travel Brand Telegram Channel Ready": {
+      "main": [
+        [
+          {
+            "node": "TELEGRAM CHANNEL Travel Brand - Send Photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Travel Brand Telegram Channel Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TELEGRAM CHANNEL Travel Brand - Send Photo": {
+      "main": [
+        [
+          {
+            "node": "Code - Travel Brand Telegram Channel Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Travel Brand Telegram Channel Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Channel C Telegram Channel Ready": {
+      "main": [
+        [
+          {
+            "node": "TELEGRAM CHANNEL Channel C - Send Photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Channel C Telegram Channel Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TELEGRAM CHANNEL Channel C - Send Photo": {
+      "main": [
+        [
+          {
+            "node": "Code - Channel C Telegram Channel Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Channel C Telegram Channel Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Pick Next Publisher Route": {
+      "main": [
+        [
+          {
+            "node": "Switch - Publisher Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Update Publisher Queue": {
+      "main": [
+        [
+          {
+            "node": "Code - Verify Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Verify Publisher Queue": {
+      "main": [
+        [
+          {
+            "node": "Switch - Publisher Queue State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Publisher Queue State": {
+      "main": [
+        [
+          {
+            "node": "Code - Pick Next Publisher Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Build Publish Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Build Publish Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand A LinkedIn Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand A LinkedIn Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand A LinkedIn Ready": {
+      "main": [
+        [
+          {
+            "node": "LINKEDIN Brand A CONFIGURE PLACEHOLDER - Create Organization Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand A LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LINKEDIN Brand A CONFIGURE PLACEHOLDER - Create Organization Post": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand A LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand A LinkedIn Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand B LinkedIn Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Brand B LinkedIn Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Brand B LinkedIn Ready": {
+      "main": [
+        [
+          {
+            "node": "LINKEDIN Brand B CONFIGURE PLACEHOLDER - Create Organization Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Brand B LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LINKEDIN Brand B CONFIGURE PLACEHOLDER - Create Organization Post": {
+      "main": [
+        [
+          {
+            "node": "Code - Brand B LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Brand B LinkedIn Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Travel Brand LinkedIn Precheck": {
+      "main": [
+        [
+          {
+            "node": "Switch - Travel Brand LinkedIn Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Travel Brand LinkedIn Ready": {
+      "main": [
+        [
+          {
+            "node": "LINKEDIN Travel Brand CONFIGURE PLACEHOLDER - Create Organization Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Travel Brand LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LINKEDIN Travel Brand CONFIGURE PLACEHOLDER - Create Organization Post": {
+      "main": [
+        [
+          {
+            "node": "Code - Travel Brand LinkedIn Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Travel Brand LinkedIn Result": {
+      "main": [
+        [
+          {
+            "node": "Code - Update Publisher Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Attach Image And Logo Initial": {
+      "main": [
+        [
+          {
+            "node": "Edit Image - Resize Logo Initial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Attach Image And Logo Edit": {
+      "main": [
+        [
+          {
+            "node": "Edit Image - Resize Logo Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "public-demo",
+    "sanitized"
+  ]
+}

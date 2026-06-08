@@ -1,0 +1,717 @@
+{
+  "name": "Local File And Microsoft 365 Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "toolDescription": "Use this tool for ANY request related to files, folders, directories, file sizes, file searching, listing folder contents, or exploring the local Windows file system on drives C:, D:, E:, etc. Pass the user's complete original message as input so this agent has full context. Examples that should use this tool: \"show files in D:\\Video Editing\", \"how big is my Documents folder\", \"find invoice.pdf in C drive\", \"list everything in Downloads\", \"what's inside the Reimbursements folder under Documents\".",
+        "text": "={{ $json.prompt || $json.chatInput || \"Create a demo social post\" }}",
+        "options": {
+          "systemMessage": "Public demo system message. Describe your assistant rules here. Do not include private company names, customer data, credentials, internal URLs, or account IDs.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -3552,
+        -816
+      ],
+      "name": "File Manager Agent"
+    },
+    {
+      "parameters": {
+        "description": "Lists files and folders inside any directory on the Windows PC. Automatically handles typos, wrong capitalization, and messy path formats. Always returns a useful response — never fails. This is the ONLY tool you need for showing folder contents.",
+        "jsCode": "// Public-safe placeholder for: smart_list\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"path\": {\n      \"type\": \"string\",\n      \"description\": \"The folder path to list. Can have typos, wrong slashes, mixed case. Examples: D:\\\\Video Editing, C:\\\\Users\\\\Demo User\\\\Documants (with typo), C:{{SAFE_WORKSPACE_PATH}} User/Downloads. The tool auto-corrects typos.\"\n    }\n  },\n  \"required\": [\"path\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3552,
+        -640
+      ],
+      "name": "smart_list"
+    },
+    {
+      "parameters": {
+        "description": "Calculates the total size of a folder including all files and subfolders inside it. Returns size in human-readable format (KB/MB/GB) plus file count. Auto-fixes typos in path. Use this for any \"how big\" or \"size of\" request.",
+        "jsCode": "// Public-safe placeholder for: folder_size\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"path\": {\n      \"type\": \"string\",\n      \"description\": \"The folder path to measure. Auto-corrects typos. Example: D:\\\\Video Editing\"\n    }\n  },\n  \"required\": [\"path\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3552,
+        -528
+      ],
+      "name": "folder_size"
+    },
+    {
+      "parameters": {
+        "description": "Powerful recursive file and folder search across the local Windows PC. Searches by name with fuzzy matching (handles typos), supports type categories (photos/videos/documents/code/audio/archives), multi-word queries, extension filters, size and date filters. Searches a specific path OR all drives if path is \"all\" or empty. Auto-fixes typos in path. Skips system folders. Returns ranked results with full paths. Use this for ANY find/search/where-is request.",
+        "jsCode": "// Public-safe placeholder for: search_files\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"search_in\": {\n      \"type\": \"string\",\n      \"description\": \"Where to search. Use a folder path like 'C:\\\\Users\\\\Demo User\\\\Documents', or use 'all' to search all available drives, or 'C:' / 'D:' for a whole drive. Auto-fixes typos.\"\n    },\n    \"query\": {\n      \"type\": \"string\",\n      \"description\": \"What to search for. Can be partial filename, full name, multiple words. Examples: 'aysha photo', 'darshit chineese prin', 'project jay preeti', '.pdf', 'invoice 2024'. Multi-word queries match files containing ALL words (any order).\"\n    },\n    \"search_type\": {\n      \"type\": \"string\",\n      \"enum\": [\"both\", \"files\", \"folders\"],\n      \"description\": \"What to find. 'files' = only files. 'folders' = only folders. 'both' = everything. Default: 'both'.\"\n    },\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\"any\", \"photos\", \"videos\", \"documents\", \"audio\", \"archives\", \"code\"],\n      \"description\": \"Optional filter by file type category. 'photos' = images. 'videos' = video files. 'documents' = pdf/docx/etc. 'audio' = music. 'archives' = zip/rar/etc. 'code' = source code. Default: 'any'.\"\n    },\n    \"min_size_mb\": {\n      \"type\": \"number\",\n      \"description\": \"Optional: only return files bigger than this many MB. Example: 100\"\n    },\n    \"max_size_mb\": {\n      \"type\": \"number\",\n      \"description\": \"Optional: only return files smaller than this many MB. Example: 500\"\n    },\n    \"modified_within_days\": {\n      \"type\": \"number\",\n      \"description\": \"Optional: only return items modified within last N days. Example: 7 for last week.\"\n    },\n    \"modified_older_than_days\": {\n      \"type\": \"number\",\n      \"description\": \"Optional: only return items older than N days. Example: 365 for older than 1 year.\"\n    },\n    \"max_results\": {\n      \"type\": \"number\",\n      \"description\": \"Maximum results to return. Default: 50, max 200.\"\n    }\n  },\n  \"required\": [\"query\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3552,
+        -384
+      ],
+      "name": "search_files"
+    },
+    {
+      "parameters": {
+        "description": "Shows the visual structure (tree view) of a folder up to N levels deep. Returns ASCII tree art with file/folder names, sizes, and counts. Auto-fixes typos in path. Use this when user wants to see folder hierarchy/structure.",
+        "jsCode": "// Public-safe placeholder for: tree\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"path\": {\n      \"type\": \"string\",\n      \"description\": \"Folder path. Auto-fixes typos. Example: D:\\\\Video Editing\"\n    },\n    \"max_depth\": {\n      \"type\": \"number\",\n      \"description\": \"How deep to go. Default 3, max 8. Use 1 for top-level only, 2 for one nested level, etc.\"\n    },\n    \"show_sizes\": {\n      \"type\": \"boolean\",\n      \"description\": \"Show file/folder sizes next to names. Default true.\"\n    },\n    \"max_items_per_folder\": {\n      \"type\": \"number\",\n      \"description\": \"Cap items shown per folder. Default 50. Truncates with '... and N more'.\"\n    },\n    \"show_hidden\": {\n      \"type\": \"boolean\",\n      \"description\": \"Include hidden files (.git, $folders). Default false.\"\n    }\n  },\n  \"required\": [\"path\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3552,
+        -240
+      ],
+      "name": "tree"
+    },
+    {
+      "parameters": {
+        "description": "Bird's-eye view of what's eating space in a folder. Shows top largest subfolders with size percentages, top largest files, and breakdown by file type (videos/photos/documents/etc). Perfect for \"why is my disk full\" questions. Auto-fixes path typos.",
+        "jsCode": "// Public-safe placeholder for: disk_overview\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"path\": {\n      \"type\": \"string\",\n      \"description\": \"Folder path to analyze. Use 'C:' or 'D:' for whole drive. Auto-fixes typos. Example: D:\\\\Video Editing\"\n    },\n    \"top_n\": {\n      \"type\": \"number\",\n      \"description\": \"How many top items to show. Default 10, max 50.\"\n    },\n    \"include_files\": {\n      \"type\": \"boolean\",\n      \"description\": \"Include top largest individual files. Default true.\"\n    },\n    \"include_breakdown\": {\n      \"type\": \"boolean\",\n      \"description\": \"Include file type breakdown (videos/photos/etc). Default true.\"\n    }\n  },\n  \"required\": [\"path\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3552,
+        -112
+      ],
+      "name": "disk_overview"
+    },
+    {
+      "parameters": {
+        "description": "Create/edit/copy/move/rename core write operations in one tool. Use for creating folders/files/shortcuts, editing text, copying/moving/renaming/smart paste. All actions require preview->execute confirmation.",
+        "jsCode": "// Public-safe placeholder for: file_write_core\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": { \"type\": \"string\" },\n    \"mode\": { \"type\": \"string\", \"enum\": [\"preview\", \"execute\"] },\n    \"confirmation_id\": { \"type\": \"string\" },\n    \"target\": { \"type\": \"string\" },\n    \"path\": { \"type\": \"string\" },\n    \"source\": { \"type\": \"string\" },\n    \"destination\": { \"type\": \"string\" },\n    \"base_dir\": { \"type\": \"string\" },\n    \"content\": { \"type\": \"string\" },\n    \"find\": { \"type\": \"string\" },\n    \"replace\": { \"type\": \"string\" },\n    \"line_number\": { \"type\": \"number\" },\n    \"pattern\": { \"type\": \"string\" },\n    \"file_pattern\": { \"type\": \"string\" },\n    \"new_name\": { \"type\": \"string\" },\n    \"overwrite\": { \"type\": \"boolean\" },\n    \"auto_rename\": { \"type\": \"boolean\" }\n  },\n  \"required\": []\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3424,
+        -640
+      ],
+      "name": "file_write_core"
+    },
+    {
+      "parameters": {
+        "description": "Delete and cleanup operations in one tool. Uses Recycle Bin by default. Supports permanent delete and DoD-style 7-pass secure shred. ALL paths must be exact (no fuzzy match for safety). Restore from Recycle Bin supported via Shell COM",
+        "jsCode": "// Public-safe placeholder for: file_delete_cleanup\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": { \"type\": \"string\" },\n    \"mode\": { \"type\": \"string\", \"enum\": [\"preview\", \"execute\"] },\n    \"confirmation_id\": { \"type\": \"string\" },\n    \"target\": { \"type\": \"string\" },\n    \"path\": { \"type\": \"string\" },\n    \"file\": { \"type\": \"string\" },\n    \"folder\": { \"type\": \"string\" },\n    \"pattern\": { \"type\": \"string\" },\n    \"extension\": { \"type\": \"string\" },\n    \"recursive\": { \"type\": \"boolean\" },\n    \"older_than_days\": { \"type\": \"number\" },\n    \"original_name\": { \"type\": \"string\" }\n  },\n  \"required\": []\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3424,
+        -512
+      ],
+      "name": "file_delete_cleanup"
+    },
+    {
+      "parameters": {
+        "description": "Archive (zip) and backup operations. Uses .NET ZipArchive for files >2GB (avoids Compress-Archive 4GB limit). Supports add-to-archive on all PowerShell versions. Backup with timestamp, sync, incremental, restore.",
+        "jsCode": "// Public-safe placeholder for: file_archive_backup\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": { \"type\": \"string\" },\n    \"mode\": { \"type\": \"string\", \"enum\": [\"preview\", \"execute\"] },\n    \"confirmation_id\": { \"type\": \"string\" },\n    \"source\": { \"type\": \"string\" },\n    \"destination\": { \"type\": \"string\" },\n    \"archive\": { \"type\": \"string\" },\n    \"path\": { \"type\": \"string\" },\n    \"folder\": { \"type\": \"string\" },\n    \"base_dir\": { \"type\": \"string\" },\n    \"part_size_mb\": { \"type\": \"number\" },\n    \"compression_level\": { \"type\": \"string\", \"enum\": [\"fastest\", \"optimal\", \"none\"] }\n  },\n  \"required\": []\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3424,
+        -384
+      ],
+      "name": "file_archive_backup"
+    },
+    {
+      "parameters": {
+        "description": "Batch operations (rename/move/copy/delete many files), organization (by type/date/size), flatten, normalize names, find/remove duplicates by SHA-256 hash. All batch ops have full rollback on failure.",
+        "jsCode": "// Public-safe placeholder for: file_batch_organize_duplicates\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": { \"type\": \"string\" },\n    \"mode\": { \"type\": \"string\", \"enum\": [\"preview\", \"execute\"] },\n    \"confirmation_id\": { \"type\": \"string\" },\n    \"folder\": { \"type\": \"string\" },\n    \"path\": { \"type\": \"string\" },\n    \"destination_folder\": { \"type\": \"string\" },\n    \"destination\": { \"type\": \"string\" },\n    \"extension\": { \"type\": \"string\" },\n    \"new_extension\": { \"type\": \"string\" },\n    \"pattern\": { \"type\": \"string\" },\n    \"template\": { \"type\": \"string\" },\n    \"prefix\": { \"type\": \"string\" },\n    \"suffix\": { \"type\": \"string\" },\n    \"recursive\": { \"type\": \"boolean\" },\n    \"keep\": { \"type\": \"string\", \"enum\": [\"oldest\", \"newest\", \"first\"] },\n    \"query\": { \"type\": \"string\" },\n    \"name\": { \"type\": \"string\" }\n  },\n  \"required\": []\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3424,
+        -240
+      ],
+      "name": "file_batch_organize_duplicates"
+    },
+    {
+      "parameters": {
+        "description": "System and admin operations: hashing, comparison, attributes, permissions, encryption (AES-256-GCM), Explorer integration, scheduled tasks, PowerShell execution. Read-only checks return directly; modifying ops use preview->execute.",
+        "jsCode": "// Public-safe placeholder for: file_system_admin\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": { \"type\": \"string\" },\n    \"mode\": { \"type\": \"string\", \"enum\": [\"preview\", \"execute\"] },\n    \"confirmation_id\": { \"type\": \"string\" },\n    \"target\": { \"type\": \"string\" },\n    \"path\": { \"type\": \"string\" },\n    \"file\": { \"type\": \"string\" },\n    \"folder\": { \"type\": \"string\" },\n    \"source\": { \"type\": \"string\" },\n    \"destination\": { \"type\": \"string\" },\n    \"file_a\": { \"type\": \"string\" },\n    \"file_b\": { \"type\": \"string\" },\n    \"folder_a\": { \"type\": \"string\" },\n    \"folder_b\": { \"type\": \"string\" },\n    \"drive\": { \"type\": \"string\" },\n    \"algorithm\": { \"type\": \"string\" },\n    \"expected_hash\": { \"type\": \"string\" },\n    \"user\": { \"type\": \"string\" },\n    \"permissions\": { \"type\": \"string\" },\n    \"command\": { \"type\": \"string\" },\n    \"task_name\": { \"type\": \"string\" },\n    \"task_run\": { \"type\": \"string\" },\n    \"schedule\": { \"type\": \"string\" },\n    \"time\": { \"type\": \"string\" },\n    \"date\": { \"type\": \"string\" },\n    \"readonly\": { \"type\": \"boolean\" },\n    \"hidden\": { \"type\": \"boolean\" },\n    \"system\": { \"type\": \"boolean\" },\n    \"archive\": { \"type\": \"boolean\" },\n    \"password\": { \"type\": \"string\" },\n    \"output\": { \"type\": \"string\" },\n    \"min_size_mb\": { \"type\": \"number\" },\n    \"days\": { \"type\": \"number\" }\n  },\n  \"required\": []\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -3424,
+        -112
+      ],
+      "name": "file_system_admin"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b-instruct",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -2656,
+        -960
+      ],
+      "name": "AI Model1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Public demo system message. Describe your assistant rules here. Do not include private company names, customer data, credentials, internal URLs, or account IDs."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2656,
+        -1136
+      ],
+      "name": "Microsoft Agent1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Parse JSON1\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2336,
+        -1136
+      ],
+      "name": "Parse JSON1"
+    },
+    {
+      "parameters": {
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,displayName,userPrincipalName,mail",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2128,
+        -1136
+      ],
+      "name": "Get M365 Users1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "PUBLIC_DEMO_ID",
+              "leftValue": "={{ $json.resolved ? \"true\" : \"false\" }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1712,
+        -1136
+      ],
+      "name": "IF Resolved?1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Format Stop Reply1\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1504,
+        -976
+      ],
+      "name": "Format Stop Reply1"
+    },
+    {
+      "parameters": {
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        -1328,
+        -976
+      ],
+      "name": "Chat3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "read_user_info",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "PUBLIC_DEMO_ID"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "PUBLIC_DEMO_ID",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "get_mailbox_size",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1504,
+        -1232
+      ],
+      "name": "Switch Action1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Format User Info1\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1216,
+        -1488
+      ],
+      "name": "Format User Info1"
+    },
+    {
+      "parameters": {
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        -1056,
+        -1488
+      ],
+      "name": "Chat4"
+    },
+    {
+      "parameters": {
+        "command": "pwsh -File {{SAFE_WORKSPACE_PATH}}/mailbox-size.ps1 -User user@example.com"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        -1200
+      ],
+      "name": "Get Mailbox Size1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Format Mailbox Size1\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1136,
+        -1200
+      ],
+      "name": "Format Mailbox Size1"
+    },
+    {
+      "parameters": {
+        "message": "Public demo message. Configure the prompt, approval, or status text for your own workflow.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        -960,
+        -1200
+      ],
+      "name": "Chat5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Resolve Target1\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1920,
+        -1136
+      ],
+      "name": "Resolve Target1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -2896,
+        -1136
+      ],
+      "name": "When chat message received"
+    }
+  ],
+  "connections": {
+    "File Manager Agent": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "smart_list": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "folder_size": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search_files": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tree": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "disk_overview": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_write_core": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_delete_cleanup": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_archive_backup": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_batch_organize_duplicates": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_system_admin": {
+      "ai_tool": [
+        [
+          {
+            "node": "File Manager Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Microsoft Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft Agent1": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON1": {
+      "main": [
+        [
+          {
+            "node": "Get M365 Users1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get M365 Users1": {
+      "main": [
+        [
+          {
+            "node": "Resolve Target1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Resolved?1": {
+      "main": [
+        [
+          {
+            "node": "Switch Action1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Stop Reply1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Stop Reply1": {
+      "main": [
+        [
+          {
+            "node": "Chat3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Action1": {
+      "main": [
+        [
+          {
+            "node": "Format User Info1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Mailbox Size1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format User Info1": {
+      "main": [
+        [
+          {
+            "node": "Chat4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Mailbox Size1": {
+      "main": [
+        [
+          {
+            "node": "Format Mailbox Size1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Mailbox Size1": {
+      "main": [
+        [
+          {
+            "node": "Chat5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Target1": {
+      "main": [
+        [
+          {
+            "node": "IF Resolved?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Microsoft Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "public-demo",
+    "sanitized"
+  ]
+}

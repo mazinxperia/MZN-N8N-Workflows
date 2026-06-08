@@ -1,0 +1,124 @@
+{
+  "name": "Statement To Table Parser",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        -736
+      ],
+      "name": "Manual Start"
+    },
+    {
+      "parameters": {
+        "command": "node {{SAFE_WORKSPACE_PATH}}/export-script.js --output {{RESULT_FILE_PATH}}"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        -736
+      ],
+      "name": "Pull Statement Portal Statement"
+    },
+    {
+      "parameters": {
+        "fileSelector": "{{RESULT_FILE_PATH}}",
+        "options": {
+          "fileExtension": "json",
+          "fileName": "Statement Portal-statement-result.json",
+          "mimeType": "application/json",
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2144,
+        -736
+      ],
+      "name": "Read Result File"
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        2384,
+        -736
+      ],
+      "name": "Parse Result JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Public-safe placeholder for: Statement Table\n// Private business logic, account IDs, file IDs, and internal routing rules were removed before publishing.\n// Replace this with your own validation, routing, formatting, or tool logic before running the workflow.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2624,
+        -736
+      ],
+      "name": "Statement Table"
+    }
+  ],
+  "connections": {
+    "Manual Start": {
+      "main": [
+        [
+          {
+            "node": "Pull Statement Portal Statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Statement Portal Statement": {
+      "main": [
+        [
+          {
+            "node": "Read Result File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Result File": {
+      "main": [
+        [
+          {
+            "node": "Parse Result JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Result JSON": {
+      "main": [
+        [
+          {
+            "node": "Statement Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "public-demo",
+    "sanitized"
+  ]
+}
